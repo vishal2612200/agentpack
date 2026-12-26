@@ -3,6 +3,8 @@
 Benchmarking focuses on expected-file recall for real tasks. Public release evidence lives in [`benchmarks/README.md`](https://github.com/vishal2612200/agentpack/blob/main/benchmarks/README.md).
 The current tuning decision log lives in [`benchmark-learnings.md`](benchmark-learnings.md).
 
+To contribute a case, follow the [public benchmark checklist](https://github.com/vishal2612200/agentpack/blob/main/benchmarks/README.md#add-one-public-benchmark-case).
+
 ## Quality Bar
 
 AgentPack is best treated as a **ranked starting map**. It can reduce repeated orientation work, but the agent and reviewer still own correctness.
