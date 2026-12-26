@@ -45,6 +45,32 @@ The current local release-candidate baseline is
 recall and 50.6% token precision. Treat it as scoped release evidence for this
 public suite, not as a universal agent-success claim.
 
+### Add one public benchmark case
+
+1. Pick a focused, non-merge commit in an existing [public repository entry](public-repos.toml).
+   In that repository, run `git show --stat <sha>` to check the change and its subject.
+2. Copy a `[[repos.cases]]` block under the matching `[[repos]]`, before the next
+   repository. Set `commit` to the full SHA and check the task type, mode, and budget.
+3. Describe the requested change in `task`. Use the commit subject if it explains
+   the goal. Avoid giving away the answer by listing file paths in the prompt.
+4. List the relevant changed paths in `expected_files`, relative to the repository
+   root. The runner selects files from the commit's parent, so choose paths that
+   already existed there. For example, the first Click case expects both
+   `src/click/termui.py` and `tests/test_termui.py`.
+5. From the AgentPack checkout, run the following command with the entry's
+   `name` in place of `pallets-click`. Check the case count and inspect any
+   missing paths against the original diff.
+
+```bash
+agentpack benchmark --public-repos --public-repo-filter pallets-click --misses
+```
+
+The [public results](results/2026-07-06-public.md) measure file selection.
+Finding the expected files leaves open whether an agent can implement the
+change and pass the project's tests.
+
+### Local benchmarks
+
 For additional repo-specific proof, create `.agentpack/benchmark.toml` with real
 historical tasks and files that were actually changed:
 
